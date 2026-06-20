@@ -1,19 +1,24 @@
-app = "smash-bot"
-primary_region = "fra"
+# fly.toml app configuration file generated for bot-v13 on 2026-06-20T12:29:48Z
+#
+# See https://fly.io/docs/reference/configuration/ for information about how to use this file.
+#
+
+app = 'bot-v13'
+primary_region = 'fra'
 
 [build]
 
 [env]
-  PORT = "10000"
+  PORT = '10000'
 
 [http_service]
-  internal_port = 10000
+  internal_port = 8080
   force_https = true
-  auto_stop_machines = false
+  auto_stop_machines = 'off'
   auto_start_machines = true
   min_machines_running = 1
 
 [[vm]]
-  cpu_kind = "shared"
+  cpu_kind = 'shared'
   cpus = 1
   memory_mb = 256
